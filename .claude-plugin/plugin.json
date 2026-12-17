@@ -6,5 +6,12 @@
     "name": "NxcoreAI"
   },
   "homepage": "https://github.com/NxcoreAI/baud-context",
-  "repository": "https://github.com/NxcoreAI/baud-context"
+  "repository": "https://github.com/NxcoreAI/baud-context",
+  "license": "MIT",
+  "mcpServers": {
+    "baud": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs"]
+    }
+  }
 }

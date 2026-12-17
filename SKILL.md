@@ -14,7 +14,9 @@ Use Baud as the user's maintained context ledger, not as a second copy of the cu
 
 Use the tools the `baud` MCP server provides — memory recall and lookup, state, people, timeline, history and chat search — and call them directly. They are the only supported route, and they work even where commands are sandboxed.
 
-If your tool list has no `baud` server, the tools aren't connected on this computer yet. Tell the user to open Baud → **Connectors → Baud Skills** and connect the tools for this agent, then restart this agent. Don't try to reach Baud through shell commands instead: agent sandboxes usually block local network access, so those calls can't succeed.
+The `baud` server is local: it runs on this computer and answers only while the Baud desktop app is installed and running. It starts from `scripts/mcp.mjs`, which connects to Baud's local gateway at `127.0.0.1` and forwards each tool call to it. It never contacts a remote server and sends no data off the computer.
+
+If your tool list has no `baud` server, Baud may not be installed or running. Tell the user to open Baud → **Connectors → Baud Skills** and connect the tools for this agent, then restart this agent. Don't try to reach Baud through shell commands instead: agent sandboxes usually block local network access, so those calls can't succeed.
 
 ## Authorization
 
