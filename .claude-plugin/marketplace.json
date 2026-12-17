@@ -1,0 +1,14 @@
+{
+  "name": "nxcore-ai",
+  "description": "NxcoreAI plugins for Claude Code",
+  "owner": {
+    "name": "NxcoreAI"
+  },
+  "plugins": [
+    {
+      "name": "baud-context",
+      "source": "./",
+      "description": "Read the user's Baud context ledger on demand: memories, project state, people, timeline, agent-session history and chat evidence."
+    }
+  ]
+}
