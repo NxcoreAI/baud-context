@@ -1,71 +1,63 @@
-# 上架指南：baud-context 到各技能平台
+# 大众分发指南：baud-context
 
-## 先说结论
+## 现在的状态
 
-1. 这个技能包不能给陌生人直接安装使用。它靠 Baud 桌面端的本机服务干活，用户必须先装 Baud 并完成授权。因此它适合"配套分发"：技能和 Baud 应用一起提供。
-2. 四个平台里只有两个有真正的公共上架流程。
-3. Claude Code：公共目录可以提交，但审查会卡在"引用外部 MCP 服务"这一点。
-4. Codex：没有独立技能市场，要走插件目录，必须绑定一个 OpenAI 能验证的远程 MCP 服务，Baud 现在没有。
-5. ClawHub：可以发布，但目标用户是 OpenClaw，不是 Claude Code 或 Codex。
-6. Muse（Meta 的个人 AI 代理）：没有技能市场，也没有发布入口。
+仓库已经是一个可公开分发的 Claude Code 插件，并且实测通过：
 
-## 通用前置：完成品的形态
+- 从干净环境执行 `claude plugin marketplace add` 和 `claude plugin install` 成功。
+- 安装后 MCP 服务 `plugin:baud-context:baud` 自动注册并连接成功。
+- `claude plugin validate . --strict` 通过。
+- 已具备 LICENSE（MIT）、SECURITY.md、超过 40 字的 README、plugin.json 里的数据披露。
 
-一个标准的 Agent Skill 就是"一个文件夹 + SKILL.md"。本仓库现在的结构已经满足 Claude Code 和 Codex 对技能目录的要求：
-
-- SKILL.md：技能说明，YAML 头里有 name 和 description。
-- scripts/：辅助脚本。
-- .claude-plugin/plugin.json 和 marketplace.json：Claude Code 插件外壳，已通过官方校验。
-
-## 平台一：Claude Code
-
-### 上架方式
-
-有两种。
-
-1. 自建市场（今天就能用）。本仓库的 .claude-plugin/marketplace.json 已经登记为 nxcore-ai 市场。用户执行：
+用户安装只需要两条命令：
 
 ```bash
 claude plugin marketplace add NxcoreAI/baud-context
 claude plugin install baud-context@nxcore-ai
 ```
 
-2. 官方目录（面向所有人）。开发者门户 https://claude.ai/directory/manage 提交插件包。要求：GitHub 仓库、已连接 GitHub 账号、付费 claude.ai 套餐、仓库最终公开。审查按版本走，先自动扫描，再按需人工复核。
+前提只有一个：同一台电脑上装了 Baud 桌面端并处于运行状态。第一次调用时 Baud 会弹窗要求只读授权。
 
-### 问题
+## 概念先说清
 
-1. 审查会卡在外部依赖。这个技能的真正能力来自本机 Baud 的 MCP 工具，不是插件自己声明的组件。官方扫描会问数据发往哪里、是否依赖未声明的服务。按现在的形态，大概率被"发送数据到未披露的目的地"或"依赖未声明的 MCP 服务"拦住。
-2. 本地 MCP 在托管端跑不起来。即使审查通过，claude.ai 网页版和 Cowork 的云端环境没有 Baud 桌面端，技能在那里没有工具可用。Claude Code 命令行和桌面版本地运行，可以正常用。
-3. 需要向普通用户解释"先装 Baud"。目录页没有这个前置说明的位置，容易装完不能用，引发差评。
+1. 这份技能不是一个独立 App。它读写的是 Baud 桌面端里的数据，没有 Baud 就只是一个说明书，工具调用会返回“Baud 没有运行”。
+2. 大众分发的目标是：让装了 Baud 的人，在任何 Claude Code 或 Codex 里一条命令加上这个技能。
+3. 公共目录解决的是“被陌生人发现”。技能能正常工作，靠的是 Baud 应用本身。
 
-### 建议
+## 渠道一：Claude Code 公共目录（覆盖全世界 Claude 用户）
 
-短期只做自建市场，用户从 Baud 内部或官网按需安装。要进公共目录，需要先把 Baud 的 MCP 服务做成官方可识别的连接器（Claude 目录里同时提交 MCP connector 和插件两项），并加好隐私说明、支持链接、服务条款。
+### 入口和门槛
 
-## 平台二：Codex（OpenAI）
+1. 开发者门户 https://claude.ai/directory/manage 。
+2. 需要付费 claude.ai 套餐（Pro、Max、Ultra，或 Team、Enterprise 的 Owner）。
+3. 需要 GitHub 账号在 claude.ai 上完成连接，并对这个仓库有推送权限。
+4. 提交时仓库可以私有，正式上架前必须公开。
+5. 提交要选“Plugin bundle”，填仓库地址，点 Validate，再按步骤补数据披露、合规声明。
 
-### 上架方式
+### 已经满足的
 
-Codex 没有独立的技能市场。第三方技能的统一分发路径是插件目录，ChatGPT 和 Codex 共用。
+1. 插件结构完整，plugin.json 在仓库根目录的 .claude-plugin/ 下。
+2. README 超过 40 字，描述了会运行什么、会读取什么。
+3. LICENSE 和 SECURITY.md 齐全。
+4. 插件的 MCP 服务用 `node ${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs` 启动，是官方推荐的写法。
+5. 不安装任何 npm 或 Python 包，没有 hook，没有后台进程。
 
-1. 在 https://platform.openai.com/plugins 的插件面板上传 ZIP。
-2. 需要 OpenAI 组织、企业认证、已验证开发者身份。
-3. 每个插件只能连接一个远程 MCP 服务，服务必须随包提交，并通过域名验证和工具扫描。
-4. 复审通过后手动点发布。
+### 还有风险的点
 
-### 问题
+1. 安全扫描会看数据去向。脚本访问本机 127.0.0.1，并把 Baud 数据交给 Agent。README 和 SECURITY.md 已经写明这是本机回环地址、不外发，但扫描器可能仍要求人工复核。被标“Policy hold”不等于拒绝，等审核员读一遍即可。
+2. 有几个脚本是 Agent 或服务在运行时才读的文件，扫描器跟不进去，可能被标“Scripts the validator couldn't follow”，同样会转人工复核。
+3. 平台的组件支持表写明：本机 MCP 服务在 claude.ai 网页版被忽略，在 Cowork 里要求会话跑在本机。因此这个插件实际只在 Claude Code 和本地 Cowork 可用。门户提交前会显示支持的端，属于正常提示，不是拒绝理由。
+4. 审核周期官方没有承诺时长，只能等邮件通知。
 
-1. 必须有远程 MCP 服务。这个技能依赖本机 Baud，没有公网 HTTPS 服务端。按规则，"事后给纯技能插件加 MCP"不受支持，所以现在提交会被拒。
-2. 不允许密钥形式的认证。公共提交不支持 API Key、固定令牌或自定义请求头，只支持 OAuth 或公开服务。Baud 用的是本机授权令牌，形态对不上。
-3. 组织认证门槛。需要企业验证和已认证的开发者身份，个人开发者走不通。
+### 建议动作
 
-### 建议
+1. 确认 Baud 团队有付费 claude.ai 套餐和 GitHub 连接权限。
+2. 先跑一次 Validate，如果只出现“held for a reviewer”类结果，直接提交。
+3. 提交后保持仓库公开，后续版本用 tag 或主分支自动跟进。
 
-如果只面向 Codex 用户，不用上目录，按官方支持的仓库技能方式交付：把文件夹放进 .agents/skills/baud-context，或用内置 skill-installer 从本仓库安装。这本就是官方认可的分享方式。要做公共目录，只能等 Baud 提供云端 MCP 服务。
+## 渠道二：ClawHub（OpenClaw 生态，可低成本铺一份）
 
-## 平台三：ClawHub（OpenClaw 的技能与插件中心）
-
-### 上架方式
+### 入口
 
 ```bash
 npm i -g clawhub
@@ -73,51 +65,69 @@ clawhub login
 clawhub skill publish ./baud-context --slug baud-context --version 0.3.1
 ```
 
-也可以在 https://clawhub.ai/import 从 GitHub 仓库导入。要求：GitHub 账号达到最低注册时长、SKILL.md、语义化版本号。发布默认开放，自动安全扫描，接受举报和人工审查。单个包上限 50MB。
+也可以在 https://clawhub.ai/import 从 GitHub 导入。
 
-### 问题
+### 需要补的
 
-1. 平台和本次需求对不上。ClawHub 是 OpenClaw 生态的目录，装在 Claude Code 或 Codex 上的人不会来这里找。发布在这里对目标用户几乎没有曝光。
-2. 安全扫描会盯环境变量声明。脚本读取多个环境变量和数据目录路径，扫描器会把这些和 SKILL.md 里的声明比对。声明不全就会被标"元数据不符"，可能被下架待审。
-3. 技能本身依赖 Baud 运行。ClawHub 的安装页不会说明这一点，用户装完会报"Baud 桌面端没有运行"。
+1. ClawHub 的扫描会和技能里的声明核对环境变量和数据来源，SKILL.md 里已经写明本机访问，基本够用。
+2. 建议在发布说明里再贴一句“需要 Baud 桌面端”。
 
-### 建议
+### 注意
 
-可以低成本发一份，作为存在感入口。但不要把它当主渠道。
+这个渠道的用户是 OpenClaw，不是 Claude 用户。它的作用是多一个入口和一条独立的分发线路，不要期待它能带来主力用户。
 
-## 平台四：Muse
+## 渠道三：skills.sh（自动索引）
+
+1. 没有提交入口，按 `npx skills add NxcoreAI/baud-context` 的安装量自动排行。
+2. 让用户在安装说明里顺手跑一次这个命令，就能进入索引。
+3. 前提同前：装 Baud、运行 Baud。
+
+## 渠道四：Codex / OpenAI 插件目录
 
 ### 现状
 
-Muse 是 Meta 的个人 AI 代理，官方站点 https://muse.ai 只有使用帮助、安全说明和连接器列表。站点地图里没有任何开发者页、技能页或发布页。它目前支持的是预置连接器（Adobe、Notion、Slack 等），没有第三方技能市场，也没有 SKILL.md 这类格式。
+1. Codex 没有单独的技能市场。第三方插件走 https://platform.openai.com/plugins 的插件目录。
+2. 官方文档写明技能“可以不带 MCP 服务、只靠打包的说明和资源工作”，纯技能插件在技术上受支持。
+3. 但提交目录时要求 OpenAI 组织、企业认证、已验证开发者身份；带远程 MCP 的还要域名验证和工具扫描。
+4. 纯技能插件的目录审核政策，官方文档没有明确写。
 
-### 问题
+### 不是必须的动作
 
-1. 没有可用的上架入口。
-2. 素材不公开。外部无法按它的规则准备文件。
+Codex 用户现在就能用：把文件夹放到 `~/.agents/skills/baud-context` 或 `$REPO/.agents/skills/baud-context`。这是官方支持的分享方式，不需要进目录。
 
-### 建议
+### 如果一定要进目录
 
-暂时无法上架，只能等它开放开发者通道后再看。
+1. 需要 OpenAI 组织主体和企业认证。
+2. 更现实的做法是等 Baud 提供云端 MCP 服务后，同时提交连接器和插件。
 
-## 补充：还可以考虑的渠道
+## 渠道五：Muse（Meta）
 
-1. skills.sh（https://skills.sh）：通用技能索引，按 GitHub owner/repo 收录，安装命令是 `npx skills add NxcoreAI/baud-context`。是否自动收录官方文档没有写明，可以主动联系或观察。
-2. Anthropic 官方示例仓库 anthropics/skills：以示例为主，收第三方技能的可能性低。
-3. 第三方汇总目录，例如 ComposioHQ/awesome-claude-skills：通过 GitHub 的 Pull Request 提交，门槛最低，适合拿到第一批曝光。
+1. 官方没有开发者页、技能页或发布入口，只有预置连接器。
+2. 现在无法上架，只能等内容。不建议为此投入准备。
 
-## 建议执行顺序
+## 渠道六：第三方汇总目录（最快拿到第一批曝光）
 
-1. 守住自建市场和 GitHub 仓库安装，覆盖 Claude Code 和 Codex 用户。
-2. 在 README 和安装页写清楚"先装 Baud 并完成授权"这个前提。
-3. 低成本补一个到 awesome-claude-skills 的 Pull Request 和 ClawHub 发布。
-4. 把 Claude 官方目录和 OpenAI 插件目录放到"有云端 MCP 服务以后"再说。
+1. ComposioHQ/awesome-claude-skills：通过 GitHub Pull Request 提交，门槛最低。
+2. 其他同类仓库的提交入口类似，先搜索 "awesome claude skills"。
+3. 提交内容用 README 的简介，附安装命令和“需要 Baud”的前提。
+
+## 推荐执行顺序
+
+1. 今天就能做：Claude Code 自建市场安装命令已经可用，把它写进 Baud 官网的安装页和 README。
+2. 本周：提交 Claude 官方目录；在 awesome-claude-skills 提一个 PR；发一份 ClawHub。
+3. 持续：每个新版本更新 plugin.json 里的 version，官方目录会自动跟进新提交。
+4. 暂缓：OpenAI 插件目录和 Muse，等云端服务或平台开放。
 
 ## 参考来源
 
-- Claude Code 插件市场与发布：https://code.claude.com/docs/en/plugin-marketplaces ，https://code.claude.com/docs/en/plugins/publish
-- Claude 目录提交：https://claude.com/docs/plugins/submit
-- Codex / ChatGPT 技能与插件：https://learn.chatgpt.com/docs/build-skills ，https://developers.openai.com/plugins/deploy/submission
-- ClawHub：https://clawhub.ai/ ，https://docs.openclaw.ai/clawhub/ ，https://docs.openclaw.ai/clawhub/skill-format
-- Muse：https://muse.ai/ ，https://muse.ai/business
-- 通用目录：https://skills.sh ，https://github.com/ComposioHQ/awesome-claude-skills
+- Claude 插件提交：https://claude.com/docs/plugins/submit
+- Claude 提交前检查清单：https://claude.com/docs/plugins/pre-submission-checklist
+- Claude 平台组件支持：https://claude.com/docs/plugins/platform-support
+- Claude 目录：https://claude.ai/directory
+- ClawHub：https://clawhub.ai/ ，https://docs.openclaw.ai/clawhub/
+- OpenAI 纯技能插件说明：https://developers.openai.com/plugins/concepts/skills
+- OpenAI 插件提交：https://developers.openai.com/plugins/deploy/submission
+- Codex 技能目录：https://learn.chatgpt.com/docs/build-skills
+- skills.sh：https://skills.sh
+- awesome-claude-skills：https://github.com/ComposioHQ/awesome-claude-skills
+- Muse：https://muse.ai/
