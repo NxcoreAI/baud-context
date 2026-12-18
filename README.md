@@ -4,7 +4,7 @@ An Agent Skill and Claude Code plugin that lets an agent read the user's Baud co
 
 ## What it runs
 
-- **A local MCP server.** `plugin.json` declares one server, `baud`, which starts `scripts/mcp.mjs` with Node.js from the plugin folder. The server speaks MCP over stdio and forwards each tool call to Baud's local gateway at `127.0.0.1`, which Baud writes to a file while it is running. It does not contact a remote server, and it sends no data off the computer.
+- **A local MCP server.** `plugin.json` declares one server, `baud`, which starts `scripts/mcp.mjs` with Node.js from the plugin folder. The server speaks MCP over stdio and forwards each tool call to Baud's local gateway at `127.0.0.1`, which Baud writes to a file while it is running. In a local agent it does not contact a remote server, and it sends no data off the computer. A user who configures the cloud-agent connection separately accepts that the returned context reaches that cloud service.
 - **One helper module.** `scripts/client.mjs` finds the Baud app, requests the user's read-only approval, waits for the answer, and calls the tools. It has no dependencies and is installed with the plugin.
 - **No hooks, no background processes, no package installs.** Nothing runs until the user or the agent invokes the plugin's skill.
 

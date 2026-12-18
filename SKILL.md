@@ -1,6 +1,6 @@
 ---
 name: baud-context
-version: 0.3.1
+version: 0.3.2
 description: Recall the user's Baud-maintained memories, project decisions, current state, events, agent-session history, or chat evidence when it is needed for a concrete task. Use for "what did we decide", "continue this project", "check the user's stable preference", or "find the original context". Returns small, cited results; does not replace ordinary code inspection or provide broad database access.
 summary: 让 Agent 按需读取 Baud 的记忆、项目状态与历史依据
 summary_en: Let the Agent read Baud's memories, project state and history on demand
@@ -16,11 +16,11 @@ Use Baud as the user's maintained context ledger, not as a second copy of the cu
 
 ## How to use it
 
-Use the tools the `baud` MCP server provides — memory recall and lookup, state, people, timeline, history and chat search — and call them directly. They are the only supported route, and they work even where commands are sandboxed.
+Use the tools the `baud` MCP server provides — memory recall and lookup, state, people, timeline, history and chat search — and call them directly. They are the only supported route for reading Baud.
 
-The `baud` server is local: it runs on this computer and answers only while the Baud desktop app is installed and running. It starts from `scripts/mcp.mjs`, which connects to Baud's local gateway at `127.0.0.1` and forwards each tool call to it. It never contacts a remote server and sends no data off the computer.
+The `baud` server is local: it runs on this computer and answers only while the Baud desktop app is installed and running. It starts from `scripts/mcp.mjs`, which connects to Baud's local gateway at `127.0.0.1` and forwards each tool call to it. In a local agent it does not contact a remote server and sends no data off the computer.
 
-If your tool list has no `baud` server, Baud may not be installed or running. Tell the user to open Baud → **Connectors → Baud Skills** and connect the tools for this agent, then restart this agent. Don't try to reach Baud through shell commands instead: agent sandboxes usually block local network access, so those calls can't succeed.
+If your tool list has no `baud` server, Baud may not be installed or running. Tell the user to open Baud → **Connectors → Baud Skills** and connect the tools for this agent, then restart this agent. Do not use shell commands to reach Baud instead; that route is not supported.
 
 ## Authorization
 
@@ -37,7 +37,7 @@ Installation, versions, and authorization are managed in Baud under **Connectors
 
 ## Cloud agents
 
-Configure the Baud remote MCP URL supplied by the user's authorized cloud connection. Calls travel through the user's outbound tunnel to the same `/mcp` tool surface on their computer. Do not ask for a local IP address, local token, or a direct connection to the computer.
+A cloud agent reads Baud only through a remote MCP connection that the user configures and authorizes. Calls travel through the user's outbound tunnel to the `/mcp` tool surface on their computer, and the returned context reaches the cloud service that runs the agent. Enable this mode only when the user knows this and consents to it. Do not ask for a local IP address, local token, or a direct connection to the computer.
 
 ## Choose the smallest useful query
 

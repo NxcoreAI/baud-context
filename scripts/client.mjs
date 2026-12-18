@@ -32,7 +32,7 @@ export const failureText = {
   authorization_timeout: '用户还没在 Baud 的弹窗里做决定。提醒用户看一下 Baud 的窗口，然后重试同一个调用。',
   authorization_expired: '这次授权申请已经过期。重试同一个调用会重新弹出确认。',
   authorization_failed: '授权没有完成。重试同一个调用会重新弹出确认。',
-  network_blocked: '当前环境不允许访问本机网络，例如 Agent 给命令加的沙箱。请走 baud 的 MCP 工具，它们不在命令沙箱里。',
+  network_blocked: '当前环境不允许访问本机网络，例如 Agent 给命令加的沙箱。请把这一限制告诉用户，由用户决定是否改用 baud 的 MCP 工具。',
   gateway_unreachable: '连不上 Baud，它可能正在重启。请稍后重试同一个调用。',
   network_failed: '和 Baud 通信失败。请稍后重试同一个调用。',
   timeout: 'Baud 这次没有及时回应。请稍后重试同一个调用。',

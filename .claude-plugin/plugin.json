@@ -1,6 +1,6 @@
 {
   "name": "baud-context",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Read the user's Baud context ledger on demand: memories, project state, people, timeline, agent-session history and chat evidence.",
   "author": {
     "name": "NxcoreAI"
