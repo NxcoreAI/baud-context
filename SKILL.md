@@ -4,6 +4,10 @@ version: 0.3.1
 description: Recall the user's Baud-maintained memories, project decisions, current state, events, agent-session history, or chat evidence when it is needed for a concrete task. Use for "what did we decide", "continue this project", "check the user's stable preference", or "find the original context". Returns small, cited results; does not replace ordinary code inspection or provide broad database access.
 summary: 让 Agent 按需读取 Baud 的记忆、项目状态与历史依据
 summary_en: Let the Agent read Baud's memories, project state and history on demand
+envVars:
+  - name: EVERROOM_DATA_DIR
+    required: false
+    description: Optional override for Baud's data directory. The scripts read it to find the local gateway file; when unset, they use the default per-platform application-data path.
 ---
 
 # Baud Context
