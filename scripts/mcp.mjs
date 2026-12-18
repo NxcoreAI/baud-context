@@ -15,7 +15,7 @@ const dataDir = process.argv[2] || client.defaultDataDir()
 const agent = process.argv[3] || 'local-agent'
 const here = dirname(fileURLToPath(import.meta.url))
 const specCache = join(here, 'tool-specs.json')
-const SERVER = { name: 'baud', version: '0.3.3' }
+const SERVER = { name: 'baud', version: '0.3.4' }
 
 // 工具清单和用法说明：Baud 开着就问它，没开就用上次留下的那份，所以 Baud 没运行时 Agent
 // 也看得到这些工具、也拿得到「先结论再证据」这类跨工具的用法。
