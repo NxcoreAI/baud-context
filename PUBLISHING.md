@@ -26,6 +26,8 @@ claude plugin install baud-context@nxcore-ai
 
 ## 渠道一：Claude Code 公共目录（覆盖全世界 Claude 用户）
 
+图标放在 `assets/icon.png`，由 `plugin.json` 的 `icon` 字段指向，供官方目录显示。
+
 ### 入口和门槛
 
 1. 开发者门户 https://claude.ai/directory/manage 。

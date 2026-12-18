@@ -1,9 +1,10 @@
 {
   "name": "baud-context",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Read the user's Baud context ledger on demand: memories, project state, people, timeline, agent-session history and chat evidence.",
   "author": {
-    "name": "NxcoreAI"
+    "name": "NxcoreAI",
+    "url": "https://github.com/NxcoreAI"
   },
   "homepage": "https://github.com/NxcoreAI/baud-context",
   "repository": "https://github.com/NxcoreAI/baud-context",
@@ -11,7 +12,10 @@
   "mcpServers": {
     "baud": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs"]
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/scripts/mcp.mjs"
+      ]
     }
-  }
+  },
+  "icon": "./assets/icon.png"
 }

@@ -1,5 +1,7 @@
 # baud-context
 
+![Baud Context](assets/icon.png)
+
 An Agent Skill and Claude Code plugin that lets an agent read the user's Baud context ledger on demand: maintained memories, project state, people, timeline, agent-session history and chat evidence. It returns small, cited results when a task needs context that is not in the conversation or the repository.
 
 ## What it runs
